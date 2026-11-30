@@ -43,4 +43,6 @@ clang++ --target=x86_64-w64-windows-gnu -std=c++20 -O2 -municode -static-libgcc 
 
 ## Project status
 
-The Steam executable is 32-bit x86. A playable build needs an authorized engine source or a proven translation path for the engine and its middleware. The repository includes original test code and public project metadata. [recomp.fyi metadata](.recomp.json)
+Steam FFX ships as x86. A playable x64 build needs authorized engine source or a proven translation path for the engine and its middleware. [recomp.fyi metadata](.recomp.json)
+
+The workboard puts original gameplay and progression first, including a full playthrough, existing Steam save support, and timing checks on both GPU backends before any weather, day–night, or cloth features begin. [Workboard](docs/WORKBOARD.md)

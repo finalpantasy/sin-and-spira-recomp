@@ -1,0 +1,20 @@
+# Sin and Spira Recomp workboard
+
+## Playable x64 baseline
+
+- [ ] Establish an authorized x64 engine build path and confirm that the required middleware can run with it.
+- [ ] Load an existing Steam save on D3D12 and Vulkan. Play a voiced scene and check a field-to-battle transition, then save and reload without losing progress.
+- [ ] Compare gameplay, animation, scripted events, and audio timing with stock at 60, 90, 120, and 144 FPS and higher. Check frame pacing and displayed cadence on suitable hardware.
+- [ ] Verify that the original game can be completed from a new game through the credits before starting the enhancements below.
+
+## Ideas after gameplay parity
+
+| Idea | First prototype | What to check |
+| --- | --- | --- |
+| Real cloth for Yuna’s sleeves | Simulate the long detached panels from their upper-arm ties. Use the original animated pose as a reference and fallback. | Keep the near-knee length at rest and broad raised-arm drape. Check arm and staff clearance during turns, running, and a summon pose. Look for clipping and unstable motion after a scene load or frame stall. |
+| Day–night cycle | Give one outdoor area a visual clock with daylight, dusk, and night. Start with sky, lighting, shadows, and exposure. | Keep authored cutscene and interior lighting. Check the same area through a full cycle and confirm that scripts and gameplay timers stay in sync. |
+| Dynamic weather | Try a repeatable clear-to-rain transition in one outdoor area, with rain, wind, and a wet-surface response. | Check shelter, visibility, and scene exit and re-entry. Confirm that weather leaves encounters and story progression at stock behavior. |
+
+Stock pose references establish the sleeves’ silhouette. Their original motion system still needs verification.
+
+Start with a separate opt-in toggle for each feature. Compare the same scene with the feature on and off across both backends. Use fixed simulation steps for cloth and interpolate between them so higher render rates preserve the same motion. Record frame times and memory before expanding beyond the first scene.
