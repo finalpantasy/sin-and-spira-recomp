@@ -1,0 +1,12 @@
+bin/
+build/
+rebuild/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.o
+*.vbf
+*.gpr
+*.rep/
+ffx_[0-9][0-9][0-9]

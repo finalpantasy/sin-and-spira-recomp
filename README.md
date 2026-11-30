@@ -1,0 +1,46 @@
+# Sin and Spira Recomp
+
+**Native x64 research for the Steam edition of Final Fantasy X HD Remaster.**
+
+The goal is a playable Windows x64 build with Direct3D 12 and Vulkan at 60, 90, 120, 144 FPS and higher, while preserving gameplay timing. The current build runs a standalone C++20 GPU and timing probe. The game engine integration is still in research.
+
+![Sin and Spira Recomp offscreen renderer probe results on Direct3D 12 and Vulkan](docs/screenshots/renderer-probe.png)
+
+## What works today
+
+| Component | Verified behavior |
+| --- | --- |
+| Direct3D 12 and Vulkan | Both SDL3 GPU backends completed offscreen clears at 60, 90, 120, 144, 165, and 240 FPS targets on an RTX 4090. The probe checks a GPU fence and reads back a pixel. |
+| Fractional timing | Independent sample clocks reached 119 and 59 ticks, respectively, over the same two-second simulation window. |
+| Windowed submission | Both backends also passed swap-chain submission tests. Measuring displayed frames requires per-swap-chain telemetry. |
+| Steam save format | The read-only x64 checker validated the container size and both CRC copies in 109 existing FFX saves. |
+
+The screenshot shows measurements from the standalone offscreen workload. Game performance, save loading in the engine, voiced playback, and gameplay timing are still open.
+
+## Run the renderer probe
+
+Use Windows x64, PowerShell 7, `clang++` from LLVM-MinGW, and the x64 MinGW SDK from the official SDL 3.4.20 release. Extract `SDL3-devel-3.4.20-mingw.tar.gz` and point `-SdlSdk` at its `x86_64-w64-mingw32` directory. [Official SDL package](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.20)
+
+```powershell
+$sdk = '<extracted SDL SDK>\x86_64-w64-mingw32'
+$build = Join-Path $PWD 'build\renderer'
+.\native-render\Build-RenderProbe.ps1 -SdlSdk $sdk -OutputDirectory $build
+.\native-render\Run-RenderProbe.ps1 -ProbeDirectory $build
+```
+
+The default run is offscreen. Add `-Fps 165` to check one rate. Add `-Fps 144 -PresentMode vsync` to open a window and measure submissions at one rate. Use a new output directory for each build.
+
+## Check Steam saves
+
+The save checker reads numbered `ffx_NNN` files and prints aggregate counts. It leaves the input files untouched. [Save format reference](https://github.com/mrhappyasthma/Final-Fantasy-X-HD-Cross-platform-Save-Converter/blob/main/Modules/checksum.py)
+
+```powershell
+New-Item -ItemType Directory -Force .\build | Out-Null
+clang++ --target=x86_64-w64-windows-gnu -std=c++20 -O2 -municode -static-libgcc -static-libstdc++ `
+  .\steam-save\verify_steam_save.cpp -o .\build\verify-steam-save.exe
+.\build\verify-steam-save.exe '<directory containing the numbered FFX saves>'
+```
+
+## Project status
+
+The Steam executable is 32-bit x86. A playable build needs an authorized engine source or a proven translation path for the engine and its middleware. The repository includes original test code and public project metadata. [recomp.fyi metadata](.recomp.json)
