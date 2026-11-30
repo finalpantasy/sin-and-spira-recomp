@@ -1,12 +1,15 @@
 # Sin and Spira Recomp workboard
 
+The Windows x64 target is the standalone Rust host, with D3D12 and Vulkan through wgpu.
+
 ## Playable x64 baseline
 
 - [x] Identify an upstream Windows x64 test package and replay the opening through the title on D3D12 and Vulkan.
 - [x] Load a copied Steam save through the upstream test harness and capture a voiced field event.
 - [x] Use scripted input to write and reload a manual save through the in-game menus.
 - [ ] Verify interactive controls and a field-to-battle transition.
-- [ ] Verify selectable internal rendering resolution below and above 4K. At native 4K, capture evidence that the main scene color and depth targets are 3840×2160. Check output scaling separately.
+- [x] Capture matching 3840×2160 scene color and depth targets on D3D12 and Vulkan, with sampled runs below 4K at 2560×1440 and above it at 5120×2880.
+- [ ] Verify the final GPU backbuffer and complete frame at each resolution. The first headless captures report a skipped draw that paired a 1080p color target with larger depth.
 - [ ] Verify higher-resolution texture and UI image inputs independently of the render resolution. Record source dimensions and mip selection alongside the resulting image quality and memory cost.
 - [ ] Compare gameplay, animation, scripted events, and audio timing with stock at 60, 90, 120, and 144 FPS and higher. Check frame pacing and displayed cadence on suitable hardware.
 - [ ] Verify that the original game can be completed from a new game through the credits before starting the enhancements below.
