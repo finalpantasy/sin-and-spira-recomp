@@ -2,8 +2,10 @@
 
 ## Playable x64 baseline
 
-- [ ] Establish an authorized x64 engine build path and confirm that the required middleware can run with it.
-- [ ] Load an existing Steam save on D3D12 and Vulkan. Play a voiced scene and check a field-to-battle transition, then save and reload without losing progress.
+- [x] Identify an upstream Windows x64 test package and replay the opening through the title on D3D12 and Vulkan.
+- [x] Load a copied Steam save through the upstream test harness and capture a voiced field event.
+- [x] Use scripted input to write and reload a manual save through the in-game menus.
+- [ ] Verify interactive controls and a field-to-battle transition.
 - [ ] Compare gameplay, animation, scripted events, and audio timing with stock at 60, 90, 120, and 144 FPS and higher. Check frame pacing and displayed cadence on suitable hardware.
 - [ ] Verify that the original game can be completed from a new game through the credits before starting the enhancements below.
 

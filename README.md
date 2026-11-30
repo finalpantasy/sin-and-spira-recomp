@@ -1,8 +1,8 @@
 # Sin and Spira Recomp
 
-**Native x64 research for the Steam edition of Final Fantasy X HD Remaster.**
+**Windows x64 compatibility testing for Steam Final Fantasy X HD Remaster.**
 
-The goal is a playable Windows x64 build with Direct3D 12 and Vulkan at 60, 90, 120, 144 FPS and higher, while preserving gameplay timing. The current build runs a standalone C++20 GPU and timing probe. The game engine integration is still in research.
+Sin and Spira tests the upstream Rust engine on Windows x64. The goal is playable Direct3D 12 and Vulkan at 60, 90, 120, 144 FPS and higher with stock gameplay timing. This repository also contains independent C++20 GPU and timing probes. [Upstream ffx-rust project](https://github.com/yutamago/ffx-rust)
 
 ![Sin and Spira Recomp offscreen renderer probe results on Direct3D 12 and Vulkan](docs/screenshots/renderer-probe.png)
 
@@ -15,11 +15,13 @@ The goal is a playable Windows x64 build with Direct3D 12 and Vulkan at 60, 90, 
 | Windowed submission | Both backends also passed swap-chain submission tests. Measuring displayed frames requires per-swap-chain telemetry. |
 | Steam save format | The read-only x64 checker validated the container size and both CRC copies in 109 existing FFX saves. |
 
-The image shows measurements from the standalone offscreen workload. This repository contains the original probes and project notes. Testing the game requires an installed Steam copy.
+The image shows measurements from the standalone offscreen workload. Testing the game requires an installed Steam copy.
 
 ## Headless x64 compatibility test
 
-The upstream `ffx-rust` Windows x64 test package reached 12 offscreen presents on Direct3D 12 and Vulkan with Steam build 25501027. The scene renderer reported the requested backend on an RTX 4090. The separate UI renderer used Vulkan in both runs. Save loading, voiced scenes, and high-refresh gameplay still need verification. [Upstream test package](https://github.com/yutamago/ffx-rust/actions/runs/46321967242)
+Using Steam build 25501027, the Windows x64 test package reached the title in a scripted 1080p replay on both scene backends. The separate UI renderer used Vulkan in both runs. Scripted tests also loaded a copied Steam save, played Wakka’s Besaid event, and in a separate scene wrote and reloaded a manual save through the in-game menus. The two Besaid audio captures matched throughout the 24.33-second marked interval. [Upstream test package](https://github.com/yutamago/ffx-rust/actions/runs/46321967242)
+
+Real-clock opening tests covered targets of 60, 90, 120, 144, and 165 FPS. All missed their targets in the sampled opening intervals. At 144 FPS, the instrumented runs reported 86.7 FPS on D3D12 and 103.6 FPS on Vulkan. Offscreen testing measures host-side frame pacing. Measuring displayed cadence requires a separate display test. [Upstream FPS telemetry](https://github.com/yutamago/ffx-rust/blob/a43fa83ce/docs/fps-unlock.md#use)
 
 ## Run the renderer probe
 
@@ -47,6 +49,6 @@ clang++ --target=x86_64-w64-windows-gnu -std=c++20 -O2 -municode -static-libgcc 
 
 ## Project status
 
-Steam FFX ships as x86. A playable x64 build needs authorized engine source or a proven translation path for the engine and its middleware. [recomp.fyi metadata](.recomp.json)
+Steam FFX ships as x86. The upstream Windows x64 package is an early test build. Interactive controls, stable real-time performance, and a complete playthrough remain open. [Upstream player guide](https://github.com/yutamago/ffx-rust/blob/main/docs/player.md) · [recomp.fyi metadata](.recomp.json)
 
 The workboard puts original gameplay and progression first, including a full playthrough, existing Steam save support, and timing checks on both GPU backends before any weather, day–night, or cloth features begin. [Workboard](docs/WORKBOARD.md)

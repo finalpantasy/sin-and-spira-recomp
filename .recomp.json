@@ -9,5 +9,5 @@
   "project": "Sin and Spira Recomp",
   "status": "exploring",
   "targets": ["Windows"],
-  "approach": "Exploring x86-to-x64 static recompilation of Steam Final Fantasy X. Standalone Direct3D 12 and Vulkan renderer probes are available."
+  "approach": "Testing the upstream ffx-rust Windows x64 host against Steam Final Fantasy X. Standalone Direct3D 12 and Vulkan renderer probes are available."
 }
