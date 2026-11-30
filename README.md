@@ -15,7 +15,11 @@ The goal is a playable Windows x64 build with Direct3D 12 and Vulkan at 60, 90, 
 | Windowed submission | Both backends also passed swap-chain submission tests. Measuring displayed frames requires per-swap-chain telemetry. |
 | Steam save format | The read-only x64 checker validated the container size and both CRC copies in 109 existing FFX saves. |
 
-The screenshot shows measurements from the standalone offscreen workload. Game performance, save loading in the engine, voiced playback, and gameplay timing are still open.
+The image shows measurements from the standalone offscreen workload. This repository contains the original probes and project notes. Testing the game requires an installed Steam copy.
+
+## Headless x64 compatibility test
+
+The upstream `ffx-rust` Windows x64 test package reached 12 offscreen presents on Direct3D 12 and Vulkan with Steam build 25501027. The scene renderer reported the requested backend on an RTX 4090. The separate UI renderer used Vulkan in both runs. Save loading, voiced scenes, and high-refresh gameplay still need verification. [Upstream test package](https://github.com/yutamago/ffx-rust/actions/runs/46321967242)
 
 ## Run the renderer probe
 
