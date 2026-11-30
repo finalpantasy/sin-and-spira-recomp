@@ -21,6 +21,8 @@ The image shows measurements from the standalone offscreen workload. Testing the
 
 Using Steam build 25501027, the Windows x64 test package reached the title in a scripted 1080p replay on both scene backends. The separate UI renderer used Vulkan in both runs. Scripted tests also loaded a copied Steam save, played Wakka’s Besaid event, and in a separate scene wrote and reloaded a manual save through the in-game menus. The two Besaid audio captures matched throughout the 24.33-second marked interval. [Upstream test package](https://github.com/yutamago/ffx-rust/actions/runs/46321967242)
 
+With the offscreen resize fix, the standalone Rust host rendered a Besaid frame at 3840×2160 on both D3D12 and Vulkan. GPU readback verified the final frame, and draw captures verified the matching internal color and depth targets. Texture and UI asset resolution checks are still pending. [Resize fix](https://github.com/yutamago/ffx-rust/pull/69) · [Capture analyzer](https://github.com/yutamago/ffx-rust/pull/68)
+
 Real-clock opening tests covered targets of 60, 90, 120, 144, and 165 FPS. All missed their targets in the sampled opening intervals. At 144 FPS, the instrumented runs reported 86.7 FPS on D3D12 and 103.6 FPS on Vulkan. Offscreen testing measures host-side frame pacing. Measuring displayed cadence requires a separate display test. [Upstream FPS telemetry](https://github.com/yutamago/ffx-rust/blob/a43fa83ce/docs/fps-unlock.md#use)
 
 ## Run the renderer probe

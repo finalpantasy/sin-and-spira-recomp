@@ -9,7 +9,8 @@ The Windows x64 target is the standalone Rust host, with D3D12 and Vulkan throug
 - [x] Use scripted input to write and reload a manual save through the in-game menus.
 - [ ] Verify interactive controls and a field-to-battle transition.
 - [x] Capture matching 3840×2160 scene color and depth targets on D3D12 and Vulkan, with sampled runs below 4K at 2560×1440 and above it at 5120×2880.
-- [ ] Verify the final GPU backbuffer and complete frame at each resolution. The first headless captures report a skipped draw that paired a 1080p color target with larger depth.
+- [x] Verify a complete 3840×2160 Besaid frame in headless GPU readbacks on both backends. The offscreen resize fix resolved the color/depth size mismatch seen in the first captures. [Resize fix](https://github.com/yutamago/ffx-rust/pull/69)
+- [ ] Verify full GPU readbacks at the sampled resolutions below and above 4K, and repeat the checks across more scenes.
 - [ ] Verify higher-resolution texture and UI image inputs independently of the render resolution. Record source dimensions and mip selection alongside the resulting image quality and memory cost.
 - [ ] Compare gameplay, animation, scripted events, and audio timing with stock at 60, 90, 120, and 144 FPS and higher. Check frame pacing and displayed cadence on suitable hardware.
 - [ ] Verify that the original game can be completed from a new game through the credits before starting the enhancements below.
