@@ -6,6 +6,8 @@
 - [x] Load a copied Steam save through the upstream test harness and capture a voiced field event.
 - [x] Use scripted input to write and reload a manual save through the in-game menus.
 - [ ] Verify interactive controls and a field-to-battle transition.
+- [ ] Verify selectable internal rendering resolution below and above 4K. At native 4K, capture evidence that the main scene color and depth targets are 3840×2160. Check output scaling separately.
+- [ ] Verify higher-resolution texture and UI image inputs independently of the render resolution. Record source dimensions and mip selection alongside the resulting image quality and memory cost.
 - [ ] Compare gameplay, animation, scripted events, and audio timing with stock at 60, 90, 120, and 144 FPS and higher. Check frame pacing and displayed cadence on suitable hardware.
 - [ ] Verify that the original game can be completed from a new game through the credits before starting the enhancements below.
 
